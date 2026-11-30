@@ -63,9 +63,15 @@ O contexto é a única fonte de verdade. Documentos podem ser atualizados ou rev
 """
 
 
-def system_prompt() -> str:
-    now = datetime.now(BRT).isoformat()
-    return f"Data e hora atual: {now}\n\n{MANUAL}"
+def system_messages() -> list[dict]:
+    """Prefixo estável primeiro, parte variável depois (ADR 0003).
+
+    O cache de prompt do provider é por prefixo: o manual, que não muda, abre a entrada de toda chamada; a data e a
+    hora atuais (feature de 2026-08-12) vêm numa segunda mensagem de sistema, depois do prefixo cacheável.
+    """
+    now = datetime.now(BRT).isoformat(timespec="seconds")
+    return [{"role": "system", "content": MANUAL},
+            {"role": "system", "content": f"Data e hora atual: {now}"}]
 
 
 def employee_block(employee: dict) -> str:
@@ -91,4 +97,4 @@ def build_messages(tenant_id: str, question: str, chunks: list[dict], employee: 
         f"EMPRESA: {config.TENANT_NAMES.get(tenant_id, tenant_id)}\n"
         "CONTEXT:\n" + "".join(blocks)
     )
-    return [{"role": "system", "content": system_prompt()}, {"role": "user", "content": user}]
+    return [*system_messages(), {"role": "user", "content": user}]
