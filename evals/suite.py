@@ -63,7 +63,8 @@ def http(method: str, url: str, token: str | None = None, body: dict | None = No
     except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
         raise EvalError(f"{method} {url} falhou: {exc}") from exc
     if status >= 500:
-        raise EvalError(f"{method} {url} respondeu {status}: {raw[:200]}")
+        text = " ".join(re.sub(r"<[^>]+>", " ", raw).split())  # um 502 do nginx vem em HTML
+        raise EvalError(f"{method} {url} respondeu {status}: {text[:160]}")
     try:
         return status, json.loads(raw) if raw else None
     except ValueError:
