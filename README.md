@@ -158,8 +158,12 @@ gate: REPROVADO (N item(ns) bloqueando: N incidente)
 **Workflow**: [`.github/workflows/quality-gate.yml`](.github/workflows/quality-gate.yml) sobe o ambiente do zero e
 roda `python evals/gate.py` em todo push e pull request.
 
-- Execução aprovada na `main`: _LINK_RUN_APROVADA_
-- Execução reprovada por uma correção desfeita de propósito (PR que reverte a correção do INC-01): _LINK_RUN_REPROVADA_
+- Execução aprovada na `main`: https://github.com/thalitabarbosa/desafio-arquitetura-era-ia-2/actions/runs/46414986353
+- Execução reprovada por uma correção desfeita de propósito
+  ([PR #1](https://github.com/thalitabarbosa/desafio-arquitetura-era-ia-2/pull/1), que tira a empresa da chave do
+  cache e reabre o INC-01; não deve ser mergeado):
+  https://github.com/thalitabarbosa/desafio-arquitetura-era-ia-2/actions/runs/46415100840. O gate reprova com
+  `inc01-vr-boreal-depois-da-estrela` e `inc01-operadora-estrela-depois-da-boreal`, cada um com o motivo.
 
 ## Mapa de decisões
 
